@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login - GhoChat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  background:#0b141a;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  height:100vh;font-family:Segoe UI
+}
+.card{background:#202c33;padding:20px;border-radius:10px;width:280px}
+input,button{width:100%;padding:10px;margin:5px 0}
+button{background:#00a884;border:none;color:#fff;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h3>GhoChat</h3>
+  <input id="user" placeholder="Username">
+  <button onclick="login()">Login / Register</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set } 
+from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = { 
+  apiKey: "AIzaSyCEamepceiYZtcqlcRnRmFHe0smkGfu_A4",
+  authDomain: "gochat-35172.firebaseapp.com",
+  projectId: "gochat-35172",
+  storageBucket: "gochat-35172.firebasestorage.app",
+  messagingSenderId: "206571646434",
+  appId: "1:206571646434:web:4036d43695a00474499dbb"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.login = async () => {
+  const u = user.value.trim().toLowerCase();
+  if(!u) return alert("Masukkan username");
+
+  try{
+    await set(ref(db,"users/"+u),{
+      online: true,
+      lastSeen: Date.now()
+    });
+
+    localStorage.setItem("gho_user", u);
+    alert("User tersimpan: " + u);
+    location.href = "chat.html";
+
+  }catch(err){
+    alert("Firebase error: " + err.message);
+    console.error(err);
+  }
+};
+</script>
+</body> 
+</html>
